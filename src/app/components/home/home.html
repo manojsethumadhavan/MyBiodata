@@ -1,0 +1,42 @@
+@if (loading()) {
+  <div class="loader-container">
+    <div class="spinner"></div>
+  </div>
+} @else {
+  <div class="hero-section animate-fade-in-up">
+    @if (profile()) {
+      <div class="hero-content">
+        <h1 class="greeting">Hi, I'm <span class="highlight">{{profile()!.name}}</span></h1>
+        <h2 class="title">{{profile()!.title}}</h2>
+        <p class="bio">{{profile()!.bio}}</p>
+        
+        <div class="contact-info card">
+          <div class="contact-item">
+            <span class="icon">📍</span> {{profile()!.location}}
+          </div>
+          <div class="contact-item">
+            <span class="icon">📧</span> {{profile()!.email}}
+          </div>
+          <div class="contact-item">
+            <span class="icon">📱</span> {{profile()!.phone}}
+          </div>
+        </div>
+
+        <div class="social-links">
+          @if (profile()!.github) {
+            <a [href]="profile()!.github" target="_blank" class="btn btn-primary">GitHub</a>
+          }
+          @if (profile()!.linkedin) {
+            <a [href]="profile()!.linkedin" target="_blank" class="btn btn-primary">LinkedIn</a>
+          }
+          <a routerLink="/experience" class="btn btn-secondary">View Experience</a>
+        </div>
+      </div>
+    } @else {
+      <div class="card">
+        <h2>No Profile Data Found</h2>
+        <p>Please connect your Supabase database and ensure the `biodata_profile` table exists with a record.</p>
+      </div>
+    }
+  </div>
+}

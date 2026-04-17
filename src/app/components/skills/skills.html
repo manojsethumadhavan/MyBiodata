@@ -1,0 +1,28 @@
+<div class="section-container animate-fade-in-up">
+  <h2 class="section-title">Skills</h2>
+
+  @if (loading()) {
+    <div class="loader-container">
+      <div class="spinner"></div>
+    </div>
+  } @else {
+    @if ((skillsByCategory() | keyvalue).length > 0) {
+      <div class="skills-container">
+        @for (category of skillsByCategory() | keyvalue; track category.key) {
+          <div class="skill-category card">
+            <h3 class="category-title">{{category.key}}</h3>
+            <div class="skills-list">
+              @for (skill of category.value; track skill.id) {
+                <span class="skill-tag">{{skill.name}}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="card">
+        <p>No skills found. Add data to the `biodata_skills` table.</p>
+      </div>
+    }
+  }
+</div>
